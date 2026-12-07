@@ -1110,7 +1110,7 @@ renderCart();revealIn(document.querySelector('.ftr'));
 }
 
 /* ---------- Pages ---------- */
-function reasH(){var s=state.shop,l=[[I.truck,'Livraison',s.ship||'Partout au Maroc'],[I.cash,'Paiement','À la livraison'],[I.chat,'Conseil','Personnalisé sur WhatsApp'],[I.pin,'La Maison',s.city||'Basée à Tanger']];
+function reasH(){var s=state.shop,l=[[I.truck,'Livraison',s.ship||'Partout au Maroc'],[I.cash,'Paiement','À la livraison'],[I.chat,'Conseil','Personnalisé sur WhatsApp'],[I.pin,'Showroom privé','Sur rendez-vous à Tanger']];
 return '<section class="reas" aria-label="Nos services">'+l.map(function(x){return '<div>'+x[0]+'<b>'+x[1]+'</b><span>'+esc(x[2])+'</span></div>'}).join('')+'</section>'}
 function colsH(sc){var l=sc.slice().sort(function(a,b){return catItems(b).filter(avail).length-catItems(a).filter(avail).length}).slice(0,3);return '<div class="cols n'+l.length+'">'+l.map(function(c){var n=catItems(c).filter(avail).length;return '<a class="col rv" href="#shop/'+encodeURIComponent(c)+'">'+img(catPic(c),plur(c))+'<span class="col-t"><span class="eyebrow">'+(n?n+' pièce'+(n>1?'s':''):'Bientôt de retour')+'</span><h3>'+esc(plur(c))+'</h3><span class="link">Découvrir</span></span></a>'}).join('')+'</div>'}
 function faqs(){var s=state.shop;return [
