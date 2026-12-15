@@ -1,3 +1,3 @@
 Articles préparés, PAS publiés.
-Pour publier : sur main, `python3 brouillons/publier.py index.html AAAA-MM-JJ` (copier publier.py et les .json ensemble),
-puis commit + push. Le script ajoute aussi le code « la bulle de couleur change la photo ».
+Pour publier : sur main, `python3 brouillons/publier.py index.html AAAA-MM-JJ` (publier.py et les .json dans le même dossier),
+puis commit + push. Le code des bulles de couleur est déjà en ligne (code_patch.py au cas où).
