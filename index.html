@@ -74,6 +74,10 @@ button{cursor:pointer;background:none;border:0;padding:0;border-radius:0}
 @keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.45)}100%{transform:scale(1)}}
 .brand{display:block;height:27px;line-height:0}
 .brand img{height:100%;width:auto;max-width:none}
+/* Noël : petit chapeau sur le logo et neige (affichés du 1er décembre au 6 janvier) */
+.xmas .brand{position:relative}
+.xmas .brand::after{content:'';position:absolute;left:89%;top:41%;width:34%;aspect-ratio:60/50;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 50'%3E%3Cpath d='M6 40C8 18 22 6 40 8C48 9 54 14 55 23L57 40Z' fill='%23C8312E'/%3E%3Cpath d='M30 12C38 12 46 15 52 22L55 23C54 14 48 9 40 8C34 7 30 9 30 12Z' fill='%23A82623'/%3E%3Crect x='2' y='33' width='56' height='13' rx='6.5' fill='%23fff' stroke='%23000' stroke-opacity='.22' stroke-width='1'/%3E%3Ccircle cx='54' cy='23' r='6' fill='%23fff' stroke='%23000' stroke-opacity='.22' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;transform:translate(-52%,-74%) rotate(9deg);transform-origin:50% 100%;pointer-events:none}
+.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:45}
 .nav{display:none}
 @media (min-width:1024px){
 :root{--hh:76px}
@@ -1523,6 +1527,36 @@ app.addEventListener('input',function(e){if(e.target.id==='pin-in'&&e.target.val
 
 function restoreDraft(){var d=ls('mw-draft');if(!d)return;try{var s=JSON.parse(d);if(s&&s.items){state=s;dirty=true}}catch(e){}}
 
+
+/* Noël : neige qui tombe (du 1er décembre au 6 janvier) */
+(function(){
+  var d=new Date(),m=d.getMonth(),dd=d.getDate();
+  if(!(m===11||(m===0&&dd<=6)))return;
+  document.documentElement.classList.add('xmas');
+  if(REDUCE||!document.createElement('canvas').getContext)return;
+  var cv=document.createElement('canvas');cv.className='snow';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
+  var cx=cv.getContext('2d'),W=0,H=0,fl=[],t0=0,shown=true;
+  function mk(init){return{x:Math.random()*W,y:init?Math.random()*H:-10,r:1.2+Math.random()*2.5,v:.35+Math.random()*.85,ph:Math.random()*6.28,sw:.4+Math.random()*.8}}
+  function size(){var R=Math.min(window.devicePixelRatio||1,1.5);W=window.innerWidth;H=window.innerHeight;cv.width=Math.round(W*R);cv.height=Math.round(H*R);cx.setTransform(R,0,0,R,0,0);
+    var n=Math.round(Math.min(110,Math.max(45,W*H/14000)));while(fl.length<n)fl.push(mk(true));fl.length=n}
+  size();window.addEventListener('resize',size);
+  function tick(t){
+    requestAnimationFrame(tick);
+    if(document.hidden)return;
+    var on=(typeof view==='undefined'||view==='shop');
+    if(on!==shown){shown=on;cv.style.display=on?'block':'none'}
+    if(!on)return;
+    var dt=Math.min(40,t-t0||16)/16;t0=t;
+    cx.clearRect(0,0,W,H);
+    for(var i=0;i<fl.length;i++){var f=fl[i];
+      f.y+=f.v*dt*(.6+f.r*.28);f.x+=Math.sin(t*.0007*f.sw+f.ph)*.35*dt;
+      if(f.y>H+8){fl[i]=f=mk(false);}
+      if(f.x<-8)f.x=W+8;else if(f.x>W+8)f.x=-8;
+      cx.beginPath();cx.arc(f.x,f.y,f.r+.9,0,6.2832);cx.fillStyle='rgba(125,140,160,.30)';cx.fill();
+      cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.2832);cx.fillStyle='rgba(255,255,255,.96)';cx.fill();}
+  }
+  requestAnimationFrame(tick);
+})();
 if(ss('mw-admin')==='1'){view='admin';restoreDraft();renderAdmin()}else{renderShop();focusHash()}
 function focusHash(){var h=(location.hash||'').slice(1);if(!h)return;var c=app.querySelector('[data-card="'+h+'"]');if(!c)return;c.classList.add('focus');setTimeout(function(){c.scrollIntoView({block:'center'})},60);if(state.items.some(function(i){return i.id===h}))openSheet(h)}
 })();
